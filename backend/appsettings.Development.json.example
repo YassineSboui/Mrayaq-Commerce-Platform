@@ -1,0 +1,28 @@
+{
+  "//": "Copy to appsettings.Development.json and fill in. That file is gitignored.",
+
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+
+  "//ConnectionStrings": "SQL Server. Program.cs runs EnsureCreatedAsync + the seeder at startup in Development, so an unreachable server crashes the process rather than degrading. For a local instance: Server=localhost;Database=MRAYAQ;Trusted_Connection=True;TrustServerCertificate=True",
+  "ConnectionStrings": {
+    "Default": ""
+  },
+
+  "//Jwt": "Key signs the tokens — any sufficiently long random string. Program.cs throws at startup if it is missing.",
+  "Jwt": {
+    "Issuer": "MRAYAQ",
+    "Audience": "MRAYAQ",
+    "Key": ""
+  },
+
+  "//AdminSeed": "AdminSeeder creates this single user on first run. Nothing else is seeded — no products, no categories.",
+  "AdminSeed": {
+    "Username": "admin",
+    "Password": ""
+  }
+}
