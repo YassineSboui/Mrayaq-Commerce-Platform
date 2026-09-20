@@ -128,23 +128,14 @@ export const api = {
         const body = JSON.stringify({ status })
         const headers = adminHeaders()
 
-        console.log('Update Order Status Request:', {
-            url,
-            method: 'PUT',
-            headers,
-            body
-        })
-
+        // These two console.logs printed `headers`, which carries the admin JWT as a
+        // Bearer token — so every status change left a usable credential sitting in the
+        // browser console, readable by anyone looking over a shoulder or by any script
+        // running on the page. Debugging left behind, removed.
         const response = await fetch(url, {
             method: 'PUT',
             headers,
             body
-        })
-
-        console.log('Update Order Status Response:', {
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries())
         })
 
         if (!response.ok) {
